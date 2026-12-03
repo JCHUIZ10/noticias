@@ -1,13 +1,14 @@
-runtime: php72
-api_version: 1
+runtime: php82
+
+# Indica al servidor un punto de entrada distinto a public o index
+entrypoint: serve api/index.php
+
 handlers:
-- url: /
-  script: index.php
-# Serve images as static resources.
-- url: /(.+\.(gif|png|jpg))$
+# Servir imágenes y recursos estáticos
+- url: /(.+\.(gif|png|jpg|jpeg|webp|svg|css|js))$
   static_files: \1
-  upload: .+\.(gif|png|jpg)$
- 
-# Serve php scripts.
-- url: /(.+\.php)$
-  script: \1
+  upload: .+\.(gif|png|jpg|jpeg|webp|svg|css|js)$
+
+# Todo lo demás pasa al front controller (index.php o public/index.php)
+- url: /.*
+  script: auto
